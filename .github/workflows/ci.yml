@@ -1,0 +1,37 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    name: Test & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Test Suite (Vitest)
+        run: npm test
+
+      - name: Validate Next.js Production Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_APP_URL: https://mylink.softwaresutra.com
+          NEXT_PUBLIC_SUPABASE_URL: https://aaxtobjugigjacpwgztk.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_dummy_key_for_build
+          SUPABASE_SERVICE_ROLE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.dummy
+          TOKEN_ENCRYPTION_KEY: 835e9afbb7feb08eca31c4e7876f833b68c249ccff29fdfe2331152354668abe
