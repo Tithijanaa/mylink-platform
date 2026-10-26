@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="mylinkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a7ff0"/>
+      <stop offset="100%" stop-color="#0a66c2"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded Brand Squircle -->
+  <rect width="32" height="32" rx="7.5" fill="url(#mylinkBg)"/>
+  
+  <!-- Subtle inner border highlight -->
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="none" stroke="#ffffff" stroke-opacity="0.25"/>
+
+  <!-- LinkedIn-style in glyph -->
+  <path d="M7.5 12h3.6v12.5H7.5V12zm1.8-5.2a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zm6.2 5.2h3.45v1.7h.05c.48-.92 1.68-1.9 3.45-1.9 3.7 0 4.38 2.44 4.38 5.6V24.5h-3.6v-5.9c0-1.4-.03-3.2-1.95-3.2-1.96 0-2.25 1.52-2.25 3.1V24.5h-3.6V12z" fill="#ffffff"/>
+</svg>
