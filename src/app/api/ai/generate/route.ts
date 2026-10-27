@@ -109,9 +109,13 @@ export async function POST(request: NextRequest) {
 
     // Save generation log to database ledger using admin client to ensure reliable record
     let updatedCredits = null;
+    let savedDraftPost = null;
+
     if (wsId) {
       const { createAdminClient } = await import("@/lib/supabase/server");
       const admin = createAdminClient();
+
+      // 1. Log to ai_generations
       const { error: genErr } = await admin.from("ai_generations").insert({
         workspace_id: wsId,
         user_id: user.id,
@@ -123,6 +127,38 @@ export async function POST(request: NextRequest) {
 
       if (genErr) {
         console.error("Error logging ai_generation:", genErr.message);
+      }
+
+      // 2. Automatically save as draft post in posts table so it appears in history & queue
+      try {
+        const { data: socialAcc } = await admin
+          .from("social_accounts")
+          .select("id")
+          .eq("workspace_id", wsId)
+          .limit(1)
+          .maybeSingle();
+
+        const title = prompt.length > 70 ? prompt.slice(0, 67).trim() + "..." : prompt.trim();
+        const { data: draft, error: draftErr } = await admin
+          .from("posts")
+          .insert({
+            workspace_id: wsId,
+            author_id: user.id,
+            social_account_id: socialAcc?.id || null,
+            title: title || "AI Generated Post",
+            content: output,
+            status: "draft",
+          })
+          .select("id, status, created_at")
+          .maybeSingle();
+
+        if (draft) {
+          savedDraftPost = draft;
+        } else if (draftErr) {
+          console.warn("Could not auto-save post draft:", draftErr.message);
+        }
+      } catch (saveDraftErr) {
+        console.warn("Auto draft save error:", saveDraftErr);
       }
 
       // Fetch freshly updated credits
@@ -143,6 +179,7 @@ export async function POST(request: NextRequest) {
       variations: variations,
       workspace_id: wsId,
       credits: updatedCredits,
+      draft: savedDraftPost,
     });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Failed to generate AI content";

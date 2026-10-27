@@ -34,6 +34,8 @@ export default function ComposePage() {
 
   // Clean initial content
   const initialPrompt = searchParams.get("prompt") || "";
+  const initialPostId = searchParams.get("id");
+  const [editingPostId, setEditingPostId] = useState<string | null>(initialPostId);
   const [content, setContent] = useState(stripMarkdownForLinkedIn(initialPrompt));
   const [accounts, setAccounts] = useState<SocialAccount[]>([]);
   const [selectedAccountId, setSelectedAccountId] = useState<string>("");
@@ -119,6 +121,34 @@ export default function ComposePage() {
     }
     loadData();
   }, [supabase, searchParams]);
+
+  // Sync content if prompt query parameter updates or id is provided
+  useEffect(() => {
+    const prompt = searchParams.get("prompt");
+    const postId = searchParams.get("id");
+
+    if (postId) {
+      setEditingPostId(postId);
+      fetch(`/api/posts/${postId}`)
+        .then((r) => r.json())
+        .then((data) => {
+          if (data?.post) {
+            setContent(stripMarkdownForLinkedIn(data.post.content || ""));
+            if (data.post.social_account_id) {
+              setSelectedAccountId(data.post.social_account_id);
+              const matched = accounts.find((a) => a.id === data.post.social_account_id);
+              if (matched) setSelectedAccount(matched);
+            }
+            if (data.post.workspace_id) {
+              setActiveWorkspaceId(data.post.workspace_id);
+            }
+          }
+        })
+        .catch((e) => console.error("Error loading post to edit:", e));
+    } else if (prompt) {
+      setContent(stripMarkdownForLinkedIn(prompt));
+    }
+  }, [searchParams, accounts]);
 
   // Execute Gemini AI analysis
   const runAIAnalysis = async (textToAnalyze: string) => {
@@ -252,20 +282,39 @@ export default function ComposePage() {
 
     try {
       const uploadedMedia = await uploadMediaToStorage();
-      const res = await fetch("/api/posts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          workspace_id: activeWorkspaceId,
-          social_account_id: selectedAccountId || null,
-          content: stripMarkdownForLinkedIn(content),
-          status: "draft",
-          media: uploadedMedia,
-        }),
-      });
+      const cleanContent = stripMarkdownForLinkedIn(content);
 
-      if (!res.ok) throw new Error("Failed to save draft");
-      setStatusNotice({ type: "success", text: "Post saved as draft successfully!" });
+      if (editingPostId) {
+        const res = await fetch(`/api/posts/${editingPostId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            social_account_id: selectedAccountId || null,
+            content: cleanContent,
+            status: "draft",
+          }),
+        });
+
+        if (!res.ok) throw new Error("Failed to update draft");
+        setStatusNotice({ type: "success", text: "Draft updated successfully!" });
+      } else {
+        const res = await fetch("/api/posts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            workspace_id: activeWorkspaceId,
+            social_account_id: selectedAccountId || null,
+            content: cleanContent,
+            status: "draft",
+            media: uploadedMedia,
+          }),
+        });
+
+        if (!res.ok) throw new Error("Failed to save draft");
+        const data = await res.json();
+        if (data.post?.id) setEditingPostId(data.post.id);
+        setStatusNotice({ type: "success", text: "Post saved as draft successfully!" });
+      }
     } catch (err: any) {
       setStatusNotice({ type: "error", text: err.message || "Failed to save draft." });
     } finally {
@@ -284,20 +333,38 @@ export default function ComposePage() {
 
     try {
       const uploadedMedia = await uploadMediaToStorage();
-      const res = await fetch("/api/posts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          workspace_id: activeWorkspaceId,
-          social_account_id: selectedAccountId || null,
-          content: stripMarkdownForLinkedIn(content),
-          status: "scheduled",
-          scheduled_at: scheduleDateTime,
-          media: uploadedMedia,
-        }),
-      });
+      const cleanContent = stripMarkdownForLinkedIn(content);
 
-      if (!res.ok) throw new Error("Failed to schedule post");
+      if (editingPostId) {
+        const res = await fetch(`/api/posts/${editingPostId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            social_account_id: selectedAccountId || null,
+            content: cleanContent,
+            status: "scheduled",
+            scheduled_at: scheduleDateTime,
+          }),
+        });
+
+        if (!res.ok) throw new Error("Failed to schedule post");
+      } else {
+        const res = await fetch("/api/posts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            workspace_id: activeWorkspaceId,
+            social_account_id: selectedAccountId || null,
+            content: cleanContent,
+            status: "scheduled",
+            scheduled_at: scheduleDateTime,
+            media: uploadedMedia,
+          }),
+        });
+
+        if (!res.ok) throw new Error("Failed to schedule post");
+      }
+
       setShowScheduleModal(false);
       setStatusNotice({ type: "success", text: "Post scheduled successfully!" });
       router.push("/calendar");
@@ -324,27 +391,42 @@ export default function ComposePage() {
     try {
       const uploadedMedia = await uploadMediaToStorage();
       const cleanContent = stripMarkdownForLinkedIn(content);
+      let targetPostId = editingPostId;
 
-      // 1. Create post
-      const createRes = await fetch("/api/posts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          workspace_id: activeWorkspaceId,
-          social_account_id: selectedAccountId,
-          content: cleanContent,
-          status: "draft",
-          media: uploadedMedia,
-        }),
-      });
-      const createData = await createRes.json();
-      if (!createRes.ok) throw new Error(createData.error || "Failed to initialize post");
+      if (editingPostId) {
+        // Update existing draft before publishing
+        const updateRes = await fetch(`/api/posts/${editingPostId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            social_account_id: selectedAccountId,
+            content: cleanContent,
+          }),
+        });
+        if (!updateRes.ok) throw new Error("Failed to update post before publishing");
+      } else {
+        // 1. Create post
+        const createRes = await fetch("/api/posts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            workspace_id: activeWorkspaceId,
+            social_account_id: selectedAccountId,
+            content: cleanContent,
+            status: "draft",
+            media: uploadedMedia,
+          }),
+        });
+        const createData = await createRes.json();
+        if (!createRes.ok) throw new Error(createData.error || "Failed to initialize post");
+        targetPostId = createData.post.id;
+      }
 
       // 2. Publish post
       const pubRes = await fetch("/api/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ post_id: createData.post.id }),
+        body: JSON.stringify({ post_id: targetPostId }),
       });
       const pubData = await pubRes.json();
       if (!pubRes.ok) throw new Error(pubData.error || "Failed to publish post to LinkedIn");
@@ -367,8 +449,30 @@ export default function ComposePage() {
       {/* Page Header & Target Account Switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">Post Composer & Scheduler</h1>
-          <p className="text-xs text-slate-500">Draft, attach media, preview, and schedule posts across all your LinkedIn accounts.</p>
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Post Composer & Scheduler</h1>
+            {editingPostId && (
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-0.5 rounded-full">
+                Editing Draft
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-3">
+            <p className="text-xs text-slate-500">Draft, attach media, preview, and schedule posts across all your LinkedIn accounts.</p>
+            {editingPostId && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingPostId(null);
+                  setContent("");
+                  router.push("/compose");
+                }}
+                className="text-[11px] text-[#0a66c2] hover:underline font-semibold cursor-pointer"
+              >
+                + New Blank Post
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Target Account Selector Badge */}

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Clock,
   Plus,
@@ -75,6 +76,7 @@ function formatPostDate(dateStr: string | null | undefined): string {
 }
 
 export default function PostsPage() {
+  const router = useRouter();
   const supabase = createClient();
 
   // State
@@ -518,11 +520,15 @@ export default function PostsPage() {
                         {hasCopied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
                       </Button>
 
-                      <Link href="/compose">
-                        <Button size="sm" variant="ghost" className="h-7 px-2 text-xs text-slate-600 hover:bg-slate-100" title="Edit">
-                          <Edit className="h-3.5 w-3.5" />
-                        </Button>
-                      </Link>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => router.push(`/compose?id=${post.id}`)}
+                        className="h-7 px-2 text-xs text-slate-600 hover:bg-slate-100 cursor-pointer"
+                        title="Edit in Composer"
+                      >
+                        <Edit className="h-3.5 w-3.5" />
+                      </Button>
 
                       <Button
                         size="sm"

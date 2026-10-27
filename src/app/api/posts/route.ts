@@ -15,11 +15,27 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ posts: [] });
     }
 
+    const { createAdminClient } = await import("@/lib/supabase/server");
+    const admin = createAdminClient();
+
     const { searchParams } = new URL(request.url);
     const workspaceId = searchParams.get("workspace_id");
     const status = searchParams.get("status");
 
-    let query = supabase
+    // Fetch all workspaces where user is an owner or member
+    const [{ data: memberWorkspaces }, { data: ownedWorkspaces }] = await Promise.all([
+      admin.from("workspace_members").select("workspace_id").eq("user_id", user.id),
+      admin.from("workspaces").select("id").eq("owner_id", user.id),
+    ]);
+
+    const userWorkspaceIds = Array.from(
+      new Set([
+        ...(memberWorkspaces?.map((m: any) => m.workspace_id) || []),
+        ...(ownedWorkspaces?.map((w: any) => w.id) || []),
+      ])
+    );
+
+    let query = admin
       .from("posts")
       .select(`
         *,
@@ -30,9 +46,19 @@ export async function GET(request: NextRequest) {
       .order("published_at", { ascending: false, nullsFirst: false })
       .order("created_at", { ascending: false });
 
-    if (workspaceId) {
-      query = query.eq("workspace_id", workspaceId);
+    const { getReviewerStatus } = await import("@/lib/services/reviewer");
+    const rev = await getReviewerStatus(user.id);
+
+    if (rev.isReviewer && rev.demoWorkspaceId) {
+      query = query.eq("workspace_id", rev.demoWorkspaceId);
+    } else {
+      // Strictly enforce dedicated user isolation: only posts created/authored by this specific user
+      query = query.eq("author_id", user.id);
+      if (workspaceId) {
+        query = query.eq("workspace_id", workspaceId);
+      }
     }
+
     if (status && status !== "all") {
       query = query.eq("status", status);
     }
@@ -42,12 +68,14 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
 
-    // Deduplicate posts that have exact same content or provider_post_id in memory (idempotent read)
+    // Deduplicate posts that have exact same provider_post_id or identical content
     const seenMap = new Set<string>();
     const deduplicatedPosts: any[] = [];
 
     for (const post of data || []) {
-      const key = (post.provider_post_id || post.content || "").trim().slice(0, 80);
+      const key = post.provider_post_id
+        ? `prov:${post.provider_post_id}`
+        : `post:${(post.content || "").trim().toLowerCase()}`;
       if (!seenMap.has(key)) {
         seenMap.add(key);
         const ana = Array.isArray(post.analytics) ? post.analytics[0] || null : post.analytics;
