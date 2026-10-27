@@ -55,8 +55,13 @@ export default function PrivacyPolicyPage() {
 
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center bg-slate-100 rounded-lg p-1 text-xs font-semibold">
-              <span className="px-3 py-1 bg-white text-[#1a7ff0] rounded-md shadow-xs">Privacy Policy</span>
-              <Link href="/terms" className="px-3 py-1 text-slate-600 hover:text-slate-900 transition-colors">Terms of Service</Link>
+              <Link href="/about" className="px-2.5 py-1 text-slate-600 hover:text-slate-900 transition-colors">About</Link>
+              <span className="px-2.5 py-1 bg-white text-[#1a7ff0] rounded-md shadow-xs">Privacy</span>
+              <Link href="/terms" className="px-2.5 py-1 text-slate-600 hover:text-slate-900 transition-colors">Terms</Link>
+              <Link href="/refund-policy" className="px-2.5 py-1 text-slate-600 hover:text-slate-900 transition-colors">Refund</Link>
+              <Link href="/cancellation-policy" className="px-2.5 py-1 text-slate-600 hover:text-slate-900 transition-colors">Cancel</Link>
+              <Link href="/shipping-policy" className="px-2.5 py-1 text-slate-600 hover:text-slate-900 transition-colors">Shipping</Link>
+              <Link href="/contact" className="px-2.5 py-1 text-slate-600 hover:text-slate-900 transition-colors">Contact</Link>
             </div>
             <Link
               href="/login"
@@ -386,8 +391,9 @@ export default function PrivacyPolicyPage() {
               </p>
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
                 <div>
-                  <div className="font-bold text-slate-900">mylink Legal &amp; Compliance Team</div>
-                  <div className="text-slate-500">Direct inquiries answered within 24 business hours</div>
+                  <div className="font-bold text-slate-900">This website is operated by Sangamesh K</div>
+                  <div className="text-slate-500">Registered Address: Bengaluru, Karnataka, India — 560001</div>
+                  <div className="text-slate-500">Official Helpline: +91 9741338102</div>
                 </div>
                 <a
                   href="mailto:nexus.appdevloper@gmail.com"
@@ -406,11 +412,14 @@ export default function PrivacyPolicyPage() {
       {/* Standard Legal Footer */}
       <footer className="border-t border-slate-200 bg-white py-8 text-xs text-slate-500">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© 2026 mylink. All rights reserved. Built for professional LinkedIn creators.</p>
-          <div className="flex items-center gap-4 font-semibold text-slate-600">
+          <p>© 2026 mylink · This website is operated by Sangamesh K · Support: +91 9741338102</p>
+          <div className="flex flex-wrap items-center gap-3 font-semibold text-slate-600 text-xs">
             <Link href="/" className="hover:text-[#1a7ff0]">Home</Link>
-            <Link href="/terms" className="hover:text-[#1a7ff0]">Terms of Service</Link>
-            <a href="mailto:nexus.appdevloper@gmail.com" className="hover:text-[#1a7ff0]">Contact Support</a>
+            <Link href="/about" className="hover:text-[#1a7ff0]">About</Link>
+            <Link href="/contact" className="hover:text-[#1a7ff0]">Contact</Link>
+            <Link href="/refund-policy" className="hover:text-[#1a7ff0]">Refund Policy</Link>
+            <Link href="/cancellation-policy" className="hover:text-[#1a7ff0]">Cancellation</Link>
+            <Link href="/shipping-policy" className="hover:text-[#1a7ff0]">Shipping</Link>
           </div>
         </div>
       </footer>

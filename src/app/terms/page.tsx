@@ -56,8 +56,13 @@ export default function TermsOfServicePage() {
 
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center bg-slate-100 rounded-lg p-1 text-xs font-semibold">
-              <Link href="/privacy" className="px-3 py-1 text-slate-600 hover:text-slate-900 transition-colors">Privacy Policy</Link>
-              <span className="px-3 py-1 bg-white text-[#1a7ff0] rounded-md shadow-xs">Terms of Service</span>
+              <Link href="/about" className="px-2.5 py-1 text-slate-600 hover:text-slate-900 transition-colors">About</Link>
+              <Link href="/privacy" className="px-2.5 py-1 text-slate-600 hover:text-slate-900 transition-colors">Privacy</Link>
+              <span className="px-2.5 py-1 bg-white text-[#1a7ff0] rounded-md shadow-xs">Terms</span>
+              <Link href="/refund-policy" className="px-2.5 py-1 text-slate-600 hover:text-slate-900 transition-colors">Refund</Link>
+              <Link href="/cancellation-policy" className="px-2.5 py-1 text-slate-600 hover:text-slate-900 transition-colors">Cancel</Link>
+              <Link href="/shipping-policy" className="px-2.5 py-1 text-slate-600 hover:text-slate-900 transition-colors">Shipping</Link>
+              <Link href="/contact" className="px-2.5 py-1 text-slate-600 hover:text-slate-900 transition-colors">Contact</Link>
             </div>
             <Link
               href="/login"
@@ -255,27 +260,31 @@ export default function TermsOfServicePage() {
                 5. Subscriptions, Pricing &amp; Cancellation
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                mylink offers Free and paid subscription tiers (including the popular <strong className="text-slate-900 font-semibold">Pro Plan at $9/month</strong>, 
+                mylink offers Free and paid subscription tiers (including the popular <strong className="text-slate-900 font-semibold">Pro Plan at ₹299/month</strong> or ₹249/month billed annually, 
                 with multi-account sharing support for up to 2 team members):
               </p>
               
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3 text-xs text-slate-600">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-200">
-                  <span className="font-bold text-slate-900">Billing Cycles</span>
-                  <span>Monthly or Annual upfront billing</span>
+                  <span className="font-bold text-slate-900">Billing Currency</span>
+                  <span>Indian Rupees (INR ₹)</span>
                 </div>
                 <div className="flex items-center justify-between pb-2 border-b border-slate-200">
                   <span className="font-bold text-slate-900">Cancellation Policy</span>
-                  <span>Cancel at any time before next cycle with zero penalties</span>
+                  <span>Cancel at any time before next cycle with zero penalties (<Link href="/cancellation-policy" className="text-[#1a7ff0] underline">View Policy</Link>)</span>
+                </div>
+                <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                  <span className="font-bold text-slate-900">Refund Policy</span>
+                  <span>Strict no-refund policy once paid, except verified technical debit glitches (<Link href="/refund-policy" className="text-[#1a7ff0] underline">View Policy</Link>)</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-slate-900">Payment Processor</span>
-                  <span>Processed securely via Stripe with PCI-DSS Level 1 compliance</span>
+                  <span>Processed securely via PayU India with RBI and PCI-DSS Level 1 compliance</span>
                 </div>
               </div>
 
               <p className="text-xs text-slate-500 leading-relaxed">
-                Subscription fees are non-refundable except where required by applicable consumer law or at our sole discretion for technical service interruptions.
+                Subscription fees are non-refundable once paid due to instant digital provisioning of cloud dispatch and AI token quota.
               </p>
             </section>
 
@@ -340,13 +349,14 @@ export default function TermsOfServicePage() {
                 10. Governing Law &amp; Contact Inquiries
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                These Terms shall be governed by and construed in accordance with standard commercial laws. 
-                Any questions, claims, or contract notices should be directed to:
+                These Terms shall be governed by and construed in accordance with the laws of India. 
+                Any questions, claims, or contract notices should be directed to our official operating entity:
               </p>
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
                 <div>
-                  <div className="font-bold text-slate-900">mylink Legal Department</div>
-                  <div className="text-slate-500">Official inquiries &amp; merchant communication</div>
+                  <div className="font-bold text-slate-900">This website is operated by Sangamesh K</div>
+                  <div className="text-slate-500">Registered Address: Bengaluru, Karnataka, India — 560001</div>
+                  <div className="text-slate-500">Official Helpline: +91 9741338102</div>
                 </div>
                 <a
                   href="mailto:nexus.appdevloper@gmail.com"
@@ -365,11 +375,14 @@ export default function TermsOfServicePage() {
       {/* Standard Legal Footer */}
       <footer className="border-t border-slate-200 bg-white py-8 text-xs text-slate-500">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© 2026 mylink. All rights reserved. Built for professional LinkedIn creators.</p>
-          <div className="flex items-center gap-4 font-semibold text-slate-600">
+          <p>© 2026 mylink · This website is operated by Sangamesh K · Support: +91 9741338102</p>
+          <div className="flex flex-wrap items-center gap-3 font-semibold text-slate-600 text-xs">
             <Link href="/" className="hover:text-[#1a7ff0]">Home</Link>
-            <Link href="/privacy" className="hover:text-[#1a7ff0]">Privacy Policy</Link>
-            <a href="mailto:nexus.appdevloper@gmail.com" className="hover:text-[#1a7ff0]">Contact Support</a>
+            <Link href="/about" className="hover:text-[#1a7ff0]">About</Link>
+            <Link href="/contact" className="hover:text-[#1a7ff0]">Contact</Link>
+            <Link href="/refund-policy" className="hover:text-[#1a7ff0]">Refund Policy</Link>
+            <Link href="/cancellation-policy" className="hover:text-[#1a7ff0]">Cancellation</Link>
+            <Link href="/shipping-policy" className="hover:text-[#1a7ff0]">Shipping</Link>
           </div>
         </div>
       </footer>

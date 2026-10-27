@@ -74,19 +74,21 @@ export default function Home() {
                 { label: "Smart Scheduling Queue", href: "/calendar" },
                 { label: "Viral Post Studio", href: "/ai" },
                 { label: "Audience Analytics", href: "/analytics" },
-                { label: "Multi-Account Manager", href: "/accounts" },
+                { label: "About Us", href: "/about" },
               ],
               cta: { label: "open composer.", href: "/compose" },
             },
             {
-              title: "resources",
+              title: "policies & support",
               links: [
-                { label: "Viral Hook Library (150+ Templates)", href: "/compose" },
-                { label: "Creator Case Studies", href: "/analytics" },
-                { label: "Frequently Asked Questions", href: "#faq" },
-                { label: "Changelog & Updates", href: "/settings" },
+                { label: "Contact Us", href: "/contact" },
+                { label: "Return & Refund Policy", href: "/refund-policy" },
+                { label: "Cancellation Policy", href: "/cancellation-policy" },
+                { label: "Shipping Policy", href: "/shipping-policy" },
+                { label: "Privacy Policy", href: "/privacy" },
+                { label: "Terms of Service", href: "/terms" },
               ],
-              cta: { label: "start free.", href: "/login" },
+              cta: { label: "contact support.", href: "/contact" },
             },
           ]}
           sideLinks={[
@@ -94,10 +96,60 @@ export default function Home() {
             { icon: "doc", label: "terms of service", href: "/terms" },
           ]}
           chat={{ label: "talk to team", href: "mailto:nexus.appdevloper@gmail.com" }}
-          copyright="© 2026 mylink. Built for serious LinkedIn creators."
+          copyright="© 2026 mylink · This website is operated by Sangamesh K · Support: +91 9741338102"
           credit="engineered for organic reach"
           handle={{ label: "@mylink_os", href: "https://linkedin.com" }}
         />
+
+        {/* PayU Merchant Verification & Statutory Compliance Bar */}
+        <div className="w-full bg-slate-900 text-slate-300 border-t border-slate-800 text-xs py-6 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <div>
+              <p className="font-bold text-white text-sm">
+                This website is operated by Sangamesh K
+              </p>
+              <p className="text-xs text-slate-400 mt-1">
+                Registered Address: Bengaluru, Karnataka, India — 560001 · Telephone:{" "}
+                <a href="tel:+919741338102" className="text-[#1a7ff0] hover:underline font-semibold">
+                  +91 9741338102
+                </a>{" "}
+                · Email:{" "}
+                <a href="mailto:nexus.appdevloper@gmail.com" className="text-[#1a7ff0] hover:underline font-semibold">
+                  nexus.appdevloper@gmail.com
+                </a>
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-medium text-slate-300">
+              <a href="/about" className="hover:text-white hover:underline transition-colors">
+                About Us
+              </a>
+              <span className="text-slate-600">·</span>
+              <a href="/contact" className="hover:text-white hover:underline transition-colors">
+                Contact Us
+              </a>
+              <span className="text-slate-600">·</span>
+              <a href="/refund-policy" className="hover:text-white hover:underline transition-colors">
+                Return &amp; Refund Policy
+              </a>
+              <span className="text-slate-600">·</span>
+              <a href="/cancellation-policy" className="hover:text-white hover:underline transition-colors">
+                Cancellation Policy
+              </a>
+              <span className="text-slate-600">·</span>
+              <a href="/shipping-policy" className="hover:text-white hover:underline transition-colors">
+                Shipping Policy
+              </a>
+              <span className="text-slate-600">·</span>
+              <a href="/privacy" className="hover:text-white hover:underline transition-colors">
+                Privacy Policy
+              </a>
+              <span className="text-slate-600">·</span>
+              <a href="/terms" className="hover:text-white hover:underline transition-colors">
+                Terms of Service
+              </a>
+            </div>
+          </div>
+        </div>
       </footer>
     </div>
   );

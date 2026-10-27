@@ -24,17 +24,17 @@ const PLANS: PricingPlan[] = [
     id: "starter",
     name: "Starter",
     badge: "Starter",
-    monthlyPrice: "$0",
-    yearlyPrice: "$0",
+    monthlyPrice: "₹0",
+    yearlyPrice: "₹0",
     period: "/month",
-    annualBillingNote: "Free forever · No credit card required",
-    subtitle: "Try it out with basic posting & scheduling",
+    annualBillingNote: "Free forever · No payment card required",
+    subtitle: "Try out basic posting, draft editing & AI hooks",
     buttonText: "Start Free",
     buttonHref: "/compose",
     features: [
       "1 Connected LinkedIn Account",
       "Up to 10 Scheduled Posts in Queue",
-      "Post Editor with Live Preview",
+      "Post Editor with Live Desktop & Mobile Preview",
       "Basic AI Post & Hook Ideas",
       "Photo & Media Uploads",
       "1 User Access",
@@ -44,43 +44,43 @@ const PLANS: PricingPlan[] = [
     id: "pro",
     name: "Pro",
     badge: "Pro",
-    monthlyPrice: "$9",
-    yearlyPrice: "$7",
+    monthlyPrice: "₹299",
+    yearlyPrice: "₹249",
     period: "/month",
-    annualBillingNote: "Billed annually ($84/year · Save ~22%)",
-    subtitle: "Fair price for creators & active posters",
-    buttonText: "Get Started",
+    annualBillingNote: "Billed annually (₹2,988/year · Save ~17%)",
+    subtitle: "Fair price for creators, founders & active professionals",
+    buttonText: "Get Pro Access",
     buttonHref: "/compose?plan=pro",
     isPopular: true,
     features: [
       "Connect up to 3 LinkedIn Accounts",
-      "Unlimited Scheduled Posts",
-      "Visual Calendar & Auto-Queue",
+      "Unlimited Scheduled Posts in Queue",
+      "Visual Calendar & Smart Auto-Queue",
       "Can be used by 2 people (Shared login / seat)",
-      "Unlimited AI Post Writing & Hooks",
-      "Photo & Media Publishing",
-      "Reliable Automated Dispatch",
+      "Unlimited AI Post Writing & Viral Hooks",
+      "High-Res Photo & Media Publishing",
+      "Reliable Automated Cloud Dispatch Engine",
     ],
   },
   {
     id: "custom",
     name: "Custom / Teams",
     badge: "Custom",
-    monthlyPrice: "Custom",
-    yearlyPrice: "Custom",
-    period: "",
-    annualBillingNote: "Flexible plans based on your needs",
-    subtitle: "Need 5+ accounts or larger team access?",
+    monthlyPrice: "₹999",
+    yearlyPrice: "₹799",
+    period: "/month",
+    annualBillingNote: "Billed annually (₹9,588/year) or custom invoicing",
+    subtitle: "For growth agencies, ghostwriters & multiple accounts",
     buttonText: "Contact Sales",
     buttonHref: "mailto:nexus.appdevloper@gmail.com?subject=mylink%20Multiple%20Accounts%20Inquiry",
     features: [
-      "5+ Connected LinkedIn Accounts",
-      "Used by 2+ Team Members",
-      "Unlimited Scheduled Posts & Queue",
-      "Full Visual Posting Calendar",
-      "Unlimited AI Post Writing",
-      "Priority Dispatch Engine",
-      "Custom Account Limits to Fit You",
+      "5+ Connected LinkedIn Accounts & Company Pages",
+      "Used by 2+ Team Members & Collaborators",
+      "Unlimited Scheduled Posts & Priority Queue",
+      "Full Visual Posting Calendar & Analytics",
+      "Unlimited AI Post Writing & Brainstorming",
+      "Priority Dispatch Engine with Instant Sync",
+      "Dedicated Phone & WhatsApp Support (+91 9741338102)",
     ],
   },
 ];
@@ -213,6 +213,17 @@ export function MinimalPricing() {
               </div>
             );
           })}
+        </div>
+
+        {/* INR & Payment Gateway Trust Banner */}
+        <div className="mt-12 text-center text-xs text-slate-500 font-medium space-y-1">
+          <p>
+            All plans are priced and billed in <strong className="text-slate-800">Indian Rupees (INR ₹)</strong>.
+            Payments are secured by <strong className="text-slate-800">PayU India</strong> supporting UPI, Net Banking, and Cards.
+          </p>
+          <p>
+            Instant digital provisioning upon checkout · This website is operated by <strong className="text-slate-800">Sangamesh K</strong>.
+          </p>
         </div>
       </div>
     </section>
